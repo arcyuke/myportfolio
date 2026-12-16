@@ -15,8 +15,8 @@
 <meta property="og:title" content="Олег Панков | IT-специалист в Новосибирске">
 <meta property="og:description" content="От настройки компьютера до разработки ПО для бизнеса. Примеры работ, цены и контакты.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script defer src="cases.js"></script><script defer src="prices.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="cases.js?v=2"></script><script defer src="prices.js"></script><script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">К содержанию</a>
@@ -40,7 +40,11 @@
 <p>В магазине я столкнулся с тем, сколько времени уходит на поиск товара в 1С и подготовку этикетки. Так появился SkladLink. В собственных проектах я также занимаюсь веб-разработкой и проверяю, как управлять техникой через локальную сеть.</p>
 <p class="about-tools">HTML, CSS, JavaScript, Node.js, npm, REST API, Git и GitHub. Windows, Linux и Astra Linux, TCP/IP, SSH и Wake-on-LAN. 1С:УТ, ESP32, MicroPython и Homebridge.</p></div>
 </section>
-<section class="wrap" id="projects"><h2>Проекты</h2><div id="cases"></div></section>
+<section class="wrap" id="projects" aria-labelledby="projects-title">
+<div class="project-heading"><h2 id="projects-title">Избранные работы</h2><p>Автоматизация магазина, сайты и прикладные проекты. В каждом кейсе показываю задачу и результат.</p></div>
+<div id="cases"></div>
+<section class="demo-block" id="demo" aria-labelledby="demo-title"><h3 id="demo-title">Демо</h3><div id="demos"></div></section>
+</section>
 <section class="wrap split" id="services"><h2>Услуги</h2>
 <dl class="services">
 <dt>Компьютерная помощь</dt><dd>Найду причину сбоя, заменю неисправные комплектующие, установлю систему и настрою принтер.</dd>

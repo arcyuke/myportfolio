@@ -6,15 +6,15 @@ const el = (tag, text, cls) => {
   return node;
 };
 const counter = i=>String(i+1).padStart(2,'0');
-(window.PORTFOLIO_CASES||[]).forEach((item,i)=>{
+const renderCases=(items,target,isDemo=false)=>items.forEach((item,i)=>{
   const article=el('article');
   const content=el('div',null,'case-text');
-  content.append(el('div', counter(i)+' / '+item.status,'meta'),el('h3',item.title),el('p',item.problem));
-  if(Array.isArray(item.features)){
+  content.append(el('div', isDemo?item.status:counter(i)+' / '+item.status,'meta'),el(isDemo?'h4':'h3',item.title),el('p',item.problem));
+  if(Array.isArray(item.features) && item.features.length){
     const list=el('ul');
     item.features.forEach(feature=>list.append(el('li',feature)));
     content.append(list);
-  }else if(item.features) content.append(el('p',item.features));
+  }else if(typeof item.features==='string' && item.features) content.append(el('p',item.features));
   content.append(el('p',item.stack,'stack'));
   const links=el('div',null,'case-links');
   (item.links||[]).forEach(({label,url})=>{
@@ -33,8 +33,10 @@ const counter = i=>String(i+1).padStart(2,'0');
     }
     article.append(media);
   }else article.classList.add('text-only');
-  document.querySelector('#cases').append(article);
+  target.append(article);
 });
+renderCases(window.PORTFOLIO_CASES||[],document.querySelector('#cases'));
+renderCases(window.PORTFOLIO_DEMOS||[],document.querySelector('#demos'),true);
 (window.PORTFOLIO_PRICE_GROUPS||[]).forEach(({title,items},i)=>{
   const group=el('details');group.open=i===0;
   group.append(el('summary',title));
